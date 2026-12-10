@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .streamlit/secrets.toml
+
+# Thmanyah font: licence forbids re-hosting the font files, so they are not committed.
+# Put thmanyahsans-Regular.woff2 and thmanyahsans-Bold.woff2 in assets/fonts/thmanyah/ locally.
+assets/fonts/thmanyah/

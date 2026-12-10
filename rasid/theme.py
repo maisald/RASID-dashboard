@@ -33,28 +33,39 @@ SRC_DASH = {"EXPERIMENTAL": "solid", "SIMULATED": "dash", "THEORETICAL": "solid"
 SRC_SYMBOL = {"EXPERIMENTAL": "circle", "SIMULATED": "square", "THEORETICAL": "triangle-up",
               "PREDICTED": "diamond", "EXCLUDED": "x"}
 
-# Arabic text uses the project font 'zain mob-long800' (assets/fonts, Arabic glyphs only, limited to the
-# Arabic Unicode ranges); Latin text and digits keep Inter / the monospace stack.
-AR_FONT = "RASID Zain"
-FONT_UI = f"'{AR_FONT}', 'Inter', 'Segoe UI', 'Noto Sans Arabic', 'Tahoma', system-ui, sans-serif"
-FONT_MONO = f"'{AR_FONT}', 'JetBrains Mono', 'IBM Plex Mono', 'Consolas', 'DejaVu Sans Mono', monospace"
-_FONT_FILE = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "zain-mob-long800-Regular.ttf"
+FONT_UI = "'Inter', 'Segoe UI', 'Noto Sans Arabic', 'Tahoma', system-ui, sans-serif"
+FONT_MONO = "'JetBrains Mono', 'IBM Plex Mono', 'Consolas', 'DejaVu Sans Mono', monospace"
+
+# Arabic version: Thmanyah Sans (thmanyah.com), embedded in the page only when Arabic is selected.
+# Licence: the font may be embedded in a website but the font files may not be re-hosted, so they are
+# kept locally in assets/fonts/thmanyah/ (git-ignored). Without them the Arabic pages fall back to FONT_UI.
+AR_FONT = "RASID Thmanyah"
+FONT_AR = f"'{AR_FONT}', " + FONT_UI
+_AR_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "thmanyah"
+_AR_FILES = {400: "thmanyahsans-Regular.woff2", 700: "thmanyahsans-Bold.woff2"}
 
 
-def _font_face() -> str:
-    try:
-        b64 = base64.b64encode(_FONT_FILE.read_bytes()).decode()
-    except OSError:
-        return ""
-    return ("@font-face { font-family:'%s'; src:url(data:font/ttf;base64,%s) format('truetype'); font-display:swap; "
-            "unicode-range:U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }" % (AR_FONT, b64))
+def _ar_font_face() -> str:
+    out = []
+    for weight, name in _AR_FILES.items():
+        try:
+            b64 = base64.b64encode((_AR_DIR / name).read_bytes()).decode()
+        except OSError:
+            continue
+        out.append("@font-face { font-family:'%s'; src:url(data:font/woff2;base64,%s) format('woff2'); "
+                   "font-weight:%d; font-style:normal; font-display:swap; }" % (AR_FONT, b64, weight))
+    return "\n".join(out)
+
+
+def ar_font_available() -> bool:
+    return all((_AR_DIR / n).is_file() for n in _AR_FILES.values())
 
 
 def register_plotly_template() -> None:
     t = go.layout.Template()
     t.layout = go.Layout(
         paper_bgcolor=PANEL, plot_bgcolor=PANEL,
-        font=dict(family=FONT_UI, color=CREAM, size=13),
+        font=dict(family=FONT_AR, color=CREAM, size=13),
         title=dict(font=dict(size=15, color=CREAM), x=0.01, xanchor="left", y=0.98, yanchor="top"),
         colorway=[SRC_COLORS["EXPERIMENTAL"], SRC_COLORS["THEORETICAL"], SRC_COLORS["SIMULATED"]],
         xaxis=dict(gridcolor=GRID, zerolinecolor=BORDER, linecolor=BORDER, tickcolor=BORDER,
@@ -66,7 +77,7 @@ def register_plotly_template() -> None:
                    angularaxis=dict(gridcolor=GRID, linecolor=BORDER, tickfont=dict(color=MUTED, size=10))),
         legend=dict(bgcolor="rgba(0,0,0,0)", font=dict(color=CREAM, size=12),
                     orientation="h", yanchor="top", y=-0.2, xanchor="left", x=0),
-        hoverlabel=dict(bgcolor=PANEL_2, bordercolor=GOLD_SOFT, font=dict(color=CREAM, family=FONT_UI)),
+        hoverlabel=dict(bgcolor=PANEL_2, bordercolor=GOLD_SOFT, font=dict(color=CREAM, family=FONT_AR)),
         margin=dict(l=56, r=20, t=56, b=40),
         hovermode="closest",
     )
@@ -76,9 +87,6 @@ def register_plotly_template() -> None:
 
 CSS = f"""
 <style>
-{_font_face()}
-.stApp p, .stApp li, .stApp label, .stApp button, .stApp input, .stApp textarea, .stApp h1, .stApp h2, .stApp h3,
-.stApp h4, .stApp td, .stApp th, .stApp [data-testid="stMarkdownContainer"] {{ font-family:{FONT_UI}; }}
 :root {{
   --bg:{BG}; --panel:{PANEL}; --panel2:{PANEL_2}; --border:{BORDER};
   --gold:{GOLD}; --cream:{CREAM}; --muted:{MUTED};
@@ -166,8 +174,10 @@ table.rs-table td {{ border-bottom:1px solid #332b25; padding:6px 8px; }}
 </style>
 """
 
-RTL_CSS = """
-<style>
+RTL_CSS = ("<style>\n" + _ar_font_face() + """
+.stApp, .stApp p, .stApp li, .stApp label, .stApp button, .stApp input, .stApp textarea, .stApp h1, .stApp h2,
+.stApp h3, .stApp h4, .stApp h5, .stApp td, .stApp th, .stApp [data-testid="stMarkdownContainer"], .rs-eyebrow, .rs-section,
+.rs-card-label, .rs-card-value, .rs-chip, .rs-src, .rs-brand-sub, .rs-title, table.rs-table th, .stTabs [data-baseweb="tab"] { font-family: """ + FONT_AR + """; }
 .block-container, [data-testid="stSidebar"] { direction: rtl; text-align: right; }
 .js-plotly-plot, .stDataFrame, [data-testid="stDataEditor"], code, pre, .katex, .katex-display, [data-testid="stLatex"] { direction: ltr; unicode-bidi: isolate; }
 .rs-card-value, .rs-card-note { unicode-bidi: plaintext; }
@@ -183,4 +193,4 @@ RTL_CSS = """
 .rs-eyebrow, .rs-section, .rs-card-label, .rs-chip, .rs-src, .rs-brand-sub, table.rs-table th,
 .stTabs [data-baseweb="tab"], div[data-testid="stMetricLabel"] p { letter-spacing: 0 !important; }
 </style>
-"""
+""")

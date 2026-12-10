@@ -209,7 +209,10 @@ data/                       the three workbooks as provided
 tests/ (pytest, fixtures for uploads), tools/fake_arduino.py
 ```
 
-Arabic text uses the project font *zain mob-long800* (assets/fonts, embedded in the page) and reads right-to-left.
+**Arabic font.** The Arabic version uses *Thmanyah Sans* (Regular and Bold, by Thmanyah, https://font.thmanyah.com) and
+reads right-to-left. Its licence allows embedding it in a website but not re-hosting the font files, so they are not in
+the GitHub repository. Download the font from the official site and copy `thmanyahsans-Regular.woff2` and
+`thmanyahsans-Bold.woff2` into `assets/fonts/thmanyah/`. Without them the Arabic pages use the system Arabic font.
 
 Chart colours: experimental gold `#d28e05`, simulated teal `#00a888`, control system simulation blue `#338ced`.
 They pass a colour-vision-deficiency check against the panel colour. Predicted magenta `#e24d8b`
