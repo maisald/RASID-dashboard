@@ -1,6 +1,9 @@
 """Visual theme: dark charcoal/brown, gold/amber accent, cream text."""
 from __future__ import annotations
 
+import base64
+from pathlib import Path
+
 import plotly.graph_objects as go
 import plotly.io as pio
 
@@ -30,8 +33,21 @@ SRC_DASH = {"EXPERIMENTAL": "solid", "SIMULATED": "dash", "THEORETICAL": "solid"
 SRC_SYMBOL = {"EXPERIMENTAL": "circle", "SIMULATED": "square", "THEORETICAL": "triangle-up",
               "PREDICTED": "diamond", "EXCLUDED": "x"}
 
-FONT_UI = "'Inter', 'Segoe UI', 'Noto Sans Arabic', 'Tahoma', system-ui, sans-serif"
-FONT_MONO = "'JetBrains Mono', 'IBM Plex Mono', 'Consolas', 'DejaVu Sans Mono', monospace"
+# Arabic text uses the project font 'zain mob-long800' (assets/fonts, Arabic glyphs only, limited to the
+# Arabic Unicode ranges); Latin text and digits keep Inter / the monospace stack.
+AR_FONT = "RASID Zain"
+FONT_UI = f"'{AR_FONT}', 'Inter', 'Segoe UI', 'Noto Sans Arabic', 'Tahoma', system-ui, sans-serif"
+FONT_MONO = f"'{AR_FONT}', 'JetBrains Mono', 'IBM Plex Mono', 'Consolas', 'DejaVu Sans Mono', monospace"
+_FONT_FILE = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "zain-mob-long800-Regular.ttf"
+
+
+def _font_face() -> str:
+    try:
+        b64 = base64.b64encode(_FONT_FILE.read_bytes()).decode()
+    except OSError:
+        return ""
+    return ("@font-face { font-family:'%s'; src:url(data:font/ttf;base64,%s) format('truetype'); font-display:swap; "
+            "unicode-range:U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }" % (AR_FONT, b64))
 
 
 def register_plotly_template() -> None:
@@ -60,6 +76,9 @@ def register_plotly_template() -> None:
 
 CSS = f"""
 <style>
+{_font_face()}
+.stApp p, .stApp li, .stApp label, .stApp button, .stApp input, .stApp textarea, .stApp h1, .stApp h2, .stApp h3,
+.stApp h4, .stApp td, .stApp th, .stApp [data-testid="stMarkdownContainer"] {{ font-family:{FONT_UI}; }}
 :root {{
   --bg:{BG}; --panel:{PANEL}; --panel2:{PANEL_2}; --border:{BORDER};
   --gold:{GOLD}; --cream:{CREAM}; --muted:{MUTED};
@@ -152,5 +171,16 @@ RTL_CSS = """
 .block-container, [data-testid="stSidebar"] { direction: rtl; text-align: right; }
 .js-plotly-plot, .stDataFrame, [data-testid="stDataEditor"], code, pre, .katex, .katex-display, [data-testid="stLatex"] { direction: ltr; unicode-bidi: isolate; }
 .rs-card-value, .rs-card-note { unicode-bidi: plaintext; }
+/* Arabic reads from the right: every text block starts at the right edge */
+.block-container p, .block-container li, .block-container h1, .block-container h2, .block-container h3,
+.block-container h4, .block-container h5, .block-container label, .block-container td, .block-container th,
+.block-container [data-testid="stMarkdownContainer"], .block-container [data-testid="stCaptionContainer"],
+.rs-step, .rs-card, .rs-note, .rs-eyebrow, .rs-title, .rs-sub, .rs-section, [data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label { direction: rtl; text-align: right !important; }
+.block-container ol, .block-container ul { padding-right: 1.4em; padding-left: 0; }
+.stDataFrame, .stDataFrame * { text-align: initial; }
+/* Arabic letters must join: no letter-spacing on the uppercase/mono labels in Arabic mode */
+.rs-eyebrow, .rs-section, .rs-card-label, .rs-chip, .rs-src, .rs-brand-sub, table.rs-table th,
+.stTabs [data-baseweb="tab"], div[data-testid="stMetricLabel"] p { letter-spacing: 0 !important; }
 </style>
 """

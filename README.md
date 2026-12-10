@@ -209,6 +209,8 @@ data/                       the three workbooks as provided
 tests/ (pytest, fixtures for uploads), tools/fake_arduino.py
 ```
 
+Arabic text uses the project font *zain mob-long800* (assets/fonts, embedded in the page) and reads right-to-left.
+
 Chart colours: experimental gold `#d28e05`, simulated teal `#00a888`, control system simulation blue `#338ced`.
 They pass a colour-vision-deficiency check against the panel colour. Predicted magenta `#e24d8b`
 is only drawn next to experimental data, and always with a diamond or hatched marker as well.
