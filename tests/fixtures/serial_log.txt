@@ -1,0 +1,170 @@
+RASID SYSTEM STARTED
+AUTOMATIC SCANNING...
+Scan Angle: 50 | Distance: -1.00
+Scan Angle: 60 | Distance: -1.00
+Scan Angle: 70 | Distance: 306.09
+Scan Angle: 80 | Distance: 304.89
+Scan Angle: 90 | Distance: 304.91
+Scan Angle: 100 | Distance: 91.99
+Scan Angle: 110 | Distance: 55.87
+Scan Angle: 120 | Distance: 48.71
+Scan Angle: 130 | Distance: 49.27
+Scan Angle: 140 | Distance: 48.69
+Scan Angle: 150 | Distance: 48.19
+Scan Angle: 160 | Distance: 48.86
+Scan Angle: 170 | Distance: 49.12
+Scan Angle: 180 | Distance: 55.46
+Scan Angle: 170 | Distance: 67.09
+Scan Angle: 160 | Distance: 79.70
+Scan Angle: 150 | Distance: 48.77
+Scan Angle: 140 | Distance: 48.12
+Scan Angle: 130 | Distance: 48.79
+Scan Angle: 120 | Distance: 48.88
+Scan Angle: 110 | Distance: 48.19
+Scan Angle: 100 | Distance: 54.30
+Scan Angle: 90 | Distance: 49.29
+Scan Angle: 80 | Distance: 22.76
+Scan Angle: 70 | Distance: 6.83
+TARGET DETECTED
+Distance: 6.83 cm
+Detected Angle: 70
+Initial Servo 2 Angle: 70
+Corrected Angle: 79
+CORRECTION APPLIED
+Final Servo 2 Angle: 79
+RESUMING SCANNING SOON...
+AUTOMATIC SCANNING RESUMED
+Scan Angle: 70 | Distance: 9.14
+TARGET DETECTED
+Distance: 9.14 cm
+Detected Angle: 70
+Initial Servo 2 Angle: 70
+Corrected Angle: 79
+CORRECTION APPLIED
+Final Servo 2 Angle: 79
+RESUMING SCANNING SOON...
+AUTOMATIC SCANNING RESUMED
+Scan Angle: 70 | Distance: 305.65
+Scan Angle: 60 | Distance: -1.00
+Scan Angle: 50 | Distance: -1.00
+Scan Angle: 40 | Distance: -1.00
+Scan Angle: 30 | Distance: 145.83
+Scan Angle: 20 | Distance: 143.44
+Scan Angle: 10 | Distance: 144.06
+Scan Angle: 0 | Distance: 126.79
+Scan Angle: 10 | Distance: 127.42
+Scan Angle: 20 | Distance: 143.36
+Scan Angle: 30 | Distance: 143.99
+Scan Angle: 40 | Distance: 145.17
+Scan Angle: 50 | Distance: -1.00
+Scan Angle: 60 | Distance: -1.00
+Scan Angle: 70 | Distance: 305.92
+Scan Angle: 80 | Distance: 9.14
+TARGET DETECTED
+Distance: 9.14 cm
+Detected Angle: 80
+Initial Servo 2 Angle: 80
+Corrected Angle: 89
+CORRECTION APPLIED
+Final Servo 2 Angle: 89
+RESUMING SCANNING SOON...
+AUTOMATIC SCANNING RESUMED
+Scan Angle: 80 | Distance: 306.42
+Scan Angle: 90 | Distance: 51.67
+Scan Angle: 100 | Distance: 15.57
+Scan Angle: 110 | Distance: 12.09
+TARGET DETECTED
+Distance: 12.09 cm
+Detected Angle: 110
+Initial Servo 2 Angle: 110
+Corrected Angle: 119
+CORRECTION APPLIED
+Final Servo 2 Angle: 119
+RESUMING SCANNING SOON...
+AUTOMATIC SCANNING RESUMED
+Scan Angle: 110 | Distance: 47.15
+Scan Angle: 120 | Distance: 48.96
+Scan Angle: 130 | Distance: 48.14
+Scan Angle: 140 | Distance: 48.95
+Scan Angle: 150 | Distance: 48.71
+Scan Angle: 160 | Distance: 48.95
+Scan Angle: 170 | Distance: 74.81
+Scan Angle: 180 | Distance: 64.43
+Scan Angle: 170 | Distance: 64.66
+Scan Angle: 160 | Distance: 175.67
+Scan Angle: 150 | Distance: 48.69
+Scan Angle: 140 | Distance: 48.59
+Scan Angle: 130 | Distance: 47.52
+Scan Angle: 120 | Distance: 49.29
+Scan Angle: 110 | Distance: 7.80
+TARGET DETECTED
+Distance: 7.80 cm
+Detected Angle: 110
+Initial Servo 2 Angle: 110
+Corrected Angle: 119
+CORRECTION APPLIED
+Final Servo 2 Angle: 119
+RESUMING SCANNING SOON...
+AUTOMATIC SCANNING RESUMED
+Scan Angle: 110 | Distance: 16.12
+Scan Angle: 100 | Distance: 55.98
+Scan Angle: 90 | Distance: 48.79
+Scan Angle: 80 | Distance: 69.99
+Scan Angle: 70 | Distance: 305.22
+Scan Angle: 60 | Distance: 306.18
+Scan Angle: 50 | Distance: -1.00
+Scan Angle: 40 | Distance: -1.00
+Scan Angle: 30 | Distance: 145.86
+Scan Angle: 20 | Distance: 143.20
+Scan Angle: 10 | Distance: 144.06
+Scan Angle: 0 | Distance: 127.24
+Scan Angle: 10 | Distance: 127.46
+Scan Angle: 20 | Distance: 143.39
+Scan Angle: 30 | Distance: 144.06
+Scan Angle: 40 | Distance: 145.02
+Scan Angle: 50 | Distance: -1.00
+Scan Angle: 60 | Distance: -1.00
+Scan Angle: 70 | Distance: 306.02
+Scan Angle: 80 | Distance: 305.29
+Scan Angle: 90 | Distance: 305.51
+Scan Angle: 100 | Distance: 53.87
+Scan Angle: 110 | Distance: 10.10
+TARGET DETECTED
+Distance: 10.10 cm
+Detected Angle: 110
+Initial Servo 2 Angle: 110
+Corrected Angle: 119
+CORRECTION APPLIED
+Final Servo 2 Angle: 119
+RESUMING SCANNING SOON...
+AUTOMATIC SCANNING RESUMED
+Scan Angle: 110 | Distance: 16.14
+Scan Angle: 120 | Distance: 15.81
+Scan Angle: 130 | Distance: 16.14
+Scan Angle: 140 | Distance: 16.45
+Scan Angle: 150 | Distance: 29.22
+Scan Angle: 160 | Distance: 48.67
+Scan Angle: 170 | Distance: 55.72
+Scan Angle: 180 | Distance: 54.97
+Scan Angle: 170 | Distance: 55.99
+Scan Angle: 160 | Distance: 49.86
+Scan Angle: 150 | Distance: 55.84
+Scan Angle: 140 | Distance: 52.26
+Scan Angle: 130 | Distance: 48.77
+Scan Angle: 120 | Distance: 48.52
+Scan Angle: 110 | Distance: 52.86
+Scan Angle: 100 | Distance: 49.39
+Scan Angle: 90 | Distance: 55.70
+Scan Angle: 80 | Distance: 305.20
+Scan Angle: 70 | Distance: 305.48
+Scan Angle: 60 | Distance: 306.88
+Scan Angle: 50 | Distance: -1.00
+Scan Angle: 40 | Distance: -1.00
+Scan Angle: 30 | Distance: 145.16
+Scan Angle: 20 | Distance: 144.28
+Scan Angle: 10 | Distance: 143.61
+Scan Angle: 0 | Distance: 127.18
+Scan Angle: 10 | Distance: 16.45
+Scan Angle: 20 | Distance: 143.36
+Scan Angle: 30 | Distance: 144.08
+Scan Angle: 40 | Distance: 144.78
