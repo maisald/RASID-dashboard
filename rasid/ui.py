@@ -17,7 +17,7 @@ def header(eyebrow: str, title: str, sub: str = "") -> None:
     st.markdown(
         f'<div class="rs-eyebrow">{esc(eyebrow)}</div>'
         f'<div class="rs-title">{esc(title)}</div>'
-        + (f'<div class="rs-sub">{esc(sub)}</div>' if sub else ""),
+        ,  # clean copy: no sub-description
         unsafe_allow_html=True)
 
 
@@ -25,7 +25,11 @@ def section(text: str) -> None:
     st.markdown(f'<div class="rs-section">{esc(text)}</div>', unsafe_allow_html=True)
 
 
-def src(key: str) -> str:
+def src(key: str) -> str:  # clean copy: source labels removed
+    return ""
+
+
+def _src_unused(key: str) -> str:
     return f'<span class="rs-src {key}">{esc(src_label(key))}</span>'
 
 
@@ -33,7 +37,8 @@ def src_label_text(key: str) -> str:
     return src_label(key)
 
 
-def src_line(key: str, text: str = "") -> None:
+def src_line(key: str, text: str = "") -> None:  # clean copy: source/reference lines removed
+    return
     st.markdown(f'{src(key)} <span style="color:var(--muted);font-size:.85rem">{esc(text)}</span>',
                 unsafe_allow_html=True)
 
@@ -58,7 +63,8 @@ def chips(items: list[tuple[str, str]]) -> None:
     st.markdown("".join(chip(t, s) for t, s in items), unsafe_allow_html=True)
 
 
-def note(text: str) -> None:
+def note(text: str) -> None:  # clean copy: explanatory notes hidden
+    return
     st.markdown(f'<div class="rs-note">{text}</div>', unsafe_allow_html=True)
 
 
@@ -87,7 +93,8 @@ def plot(fig, key=None) -> None:
                     config={"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d"]})
 
 
-def footer() -> None:
+def footer() -> None:  # clean copy: no footer
+    return
     st.markdown(
         '<div class="rs-footer"><b>RASID / ENGINEERING CONSOLE</b> · MEN322 course prototype · '
         + esc(tr("Engineering simulation & analysis tool. Experimental results, servo calibration "

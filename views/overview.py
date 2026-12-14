@@ -267,7 +267,6 @@ def render() -> None:
                   "قيم SG90 المستخدمة في النموذج (من ورقة البيانات كما في الملف): عزم التوقف 1.8 kgf·cm عند 4.8 V، السرعة 0.1 s/60°."))
 
     # 2 · Data source
-    ui.section(tr("Data source & methodology", "مصدر البيانات والمنهجية"))
     n_inv = int((scans["distance"] == -1).sum())
     ui.note(tr(
         f"<b>{ui.esc(src_name)}</b> is the only source of experimental numbers on this page. "

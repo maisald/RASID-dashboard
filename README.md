@@ -1,5 +1,7 @@
 # RASID · راصد — MEN322 servo radar dashboard
 
+> **Simplified presentation copy.** Same pages, data and calculations as the full dashboard, but the data-source labels and reference lines, page sub-descriptions, captions, explanatory notes and footer are hidden for a cleaner view. Use the full version for documentation of sources.
+
 A Streamlit engineering dashboard for the MEN322 mechatronics prototype: Arduino UNO, two SG90
 servos (Servo 1 scanner on D5, Servo 2 follower on D6) and an HC-SR04 ultrasonic sensor (TRIG D2,
 ECHO D3), serial at 115200 baud. It covers live serial telemetry, data cleaning, servo calibration

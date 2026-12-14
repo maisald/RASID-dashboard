@@ -9,6 +9,11 @@ import streamlit as st
 st.set_page_config(page_title="RASID · راصد", page_icon="📡", layout="wide",
                    initial_sidebar_state="auto")
 
+# Clean copy: small captions / descriptions are hidden for a simpler view.
+from streamlit.delta_generator import DeltaGenerator  # noqa: E402
+DeltaGenerator.caption = lambda self, *a, **k: None
+st.caption = lambda *a, **k: None
+
 from rasid import theme, ui  # noqa: E402
 from rasid.i18n import is_ar, tr  # noqa: E402
 from views import closed_loop, comparison, export, live, open_loop, overview, transfer_function  # noqa: E402
@@ -46,7 +51,7 @@ with st.sidebar:
     keys = list(PAGES)
     page = st.radio("mode", keys, key="page", index=0,
                     format_func=lambda k: PAGES[k][1](),
-                    captions=[PAGES[k][2]() for k in keys], label_visibility="collapsed")
+                    label_visibility="collapsed")
     st.markdown(
         '<div class="rs-footer"><b>RASID / ENGINEERING CONSOLE</b><br>'
         + ui.esc(tr("Radar & angular positioning system · MEN322 prototype", "نظام الرادار وتحديد الزاوية · نموذج MEN322"))
@@ -57,7 +62,7 @@ st.markdown(
     '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);'
     'padding-bottom:.7rem;margin-bottom:1.1rem"><div class="rs-section" style="margin:0;color:var(--cream)">'
     + ui.esc(tr("Radar & angular positioning system", "نظام الرادار وتحديد الموضع الزاوي")) + "</div>"
-    + "".join(ui.src(k) for k in ("EXPERIMENTAL", "SIMULATED", "THEORETICAL", "PREDICTED")) + "</div>",
+    + "</div>",
     unsafe_allow_html=True)
 
 PAGES[page][0]()

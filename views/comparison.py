@@ -149,7 +149,7 @@ def render() -> None:
     ]
     a, b = st.columns([1.1, 1])
     with a:
-        ui.table(pd.DataFrame(rows))
+        ui.table(pd.DataFrame(rows).drop(columns=[tr("Source", "المصدر")]))
         st.caption(tr("Predicted rows apply the measured calibration curve to the corrected commands at the 6 tested angles. "
                       "No post-correction angle was measured, so they are not experimental results.",
                       "الصفوف المتوقعة تطبق منحنى المعايرة المقاس على الأوامر المصححة. لم تُقس الزاوية بعد التصحيح."))
