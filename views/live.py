@@ -29,6 +29,7 @@ def render() -> None:
                  f"بيانات الحساس والمشغلات من منفذ Arduino UNO التسلسلي ({BAUD} baud)."))
 
     _connection_panel(link)
+    _radar_controls()
     _live_body(link)
     with st.expander(tr("Detection threshold (hardware acknowledgment required)",
                         "عتبة الاكتشاف (تتطلب تأكيداً من العتاد)"), expanded=False):
@@ -69,6 +70,27 @@ def _connection_panel(link: SerialLink) -> None:
         st.error(link.error)
 
 
+RADAR_MIN_CM, RADAR_MAX_CM = 5, 30
+
+
+def _radar_controls() -> None:
+    """Display settings for the live radar only (they never change the data or the firmware)."""
+    c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
+    with c1:
+        st.slider(tr("Radar view range (cm)", "مدى عرض الرادار (سم)"), RADAR_MIN_CM, RADAR_MAX_CM, step=1,
+                  key=ui.keep("live_radar_range", RADAR_MAX_CM))
+        ui.save("live_radar_range")
+    with c2:
+        st.segmented_control(tr("Radar screen", "شاشة الرادار"), [180, 360], format_func=lambda v: f"{v}°",
+                             required=True, key=ui.keep("live_radar_view", 180))
+        ui.save("live_radar_view")
+
+
+def _radar_settings() -> tuple[float, int]:
+    return (float(st.session_state.get("live_radar_range", RADAR_MAX_CM)),
+            int(st.session_state.get("live_radar_view", 180) or 180))
+
+
 @st.fragment(run_every=0.75)
 def _live_body(link: SerialLink) -> None:
     connected = link.is_connected
@@ -98,7 +120,9 @@ def _live_body(link: SerialLink) -> None:
         st.write("")
         l, r = st.columns([1.6, 1])
         with l:
-            ui.plot(charts.radar(None, "EXPERIMENTAL", 200, title=tr("Radar / sweep field", "مجال المسح")),
+            rng, view = _radar_settings()
+            ui.plot(charts.radar(None, "EXPERIMENTAL", rng, view=view,
+                                 title=tr(f"Radar / sweep field · 0–{rng:g} cm", f"مجال المسح · 0–{rng:g} سم")),
                     key="live_radar_empty")
             ui.empty(tr("WAITING FOR LIVE TELEMETRY — the sweep grid is a display guide, not a measurement.",
                         "بانتظار البيانات المباشرة — الشبكة دليل عرض وليست قياساً."))
@@ -139,12 +163,21 @@ def _live_body(link: SerialLink) -> None:
     valid = scans[scans["distance"] > 0] if len(scans) else scans
     l, r = st.columns([1.6, 1])
     with l:
-        rmax = max(50.0, min(400.0, float(valid["distance"].max()) * 1.1)) if len(valid) else 200.0
-        ui.plot(charts.radar(valid.tail(60) if len(valid) else None, "EXPERIMENTAL", rmax,
+        rmax, view = _radar_settings()
+        recent = valid.tail(60) if len(valid) else valid
+        shown = recent[recent["distance"] <= rmax] if len(recent) else recent
+        ev_shown = events[events["distance_cm"] <= rmax] if len(events) and "distance_cm" in events else events
+        ui.plot(charts.radar(shown if len(shown) else None, "EXPERIMENTAL", rmax,
                              beam_angle=float(last["angle"]) if last is not None else None,
-                             threshold=th, events=events if len(events) else None,
-                             title=tr("Radar / sweep field (last 60 valid readings)", "مجال المسح (آخر 60 قراءة صالحة)")),
+                             threshold=th if th and th <= rmax else None,
+                             events=ev_shown if len(ev_shown) else None, view=view,
+                             title=tr(f"Radar / sweep field · 0–{rmax:g} cm (last 60 valid readings)",
+                                      f"مجال المسح · 0–{rmax:g} سم (آخر 60 قراءة صالحة)")),
                 key="live_radar")
+        if len(recent) > len(shown):
+            st.markdown(tr(f"{len(recent) - len(shown)} of the last {len(recent)} readings are farther than {rmax:g} cm "
+                           "and are outside this radar view.",
+                           f"{len(recent) - len(shown)} من آخر {len(recent)} قراءة أبعد من {rmax:g} سم وخارج مدى العرض."))
     with r:
         ui.section(tr("Hardware & stream", "العتاد والبث"))
         ui.table(pd.DataFrame({

@@ -19,13 +19,16 @@ def theta(a):
     return 180.0 - np.asarray(a, dtype=float)
 
 
-def radar_axes(fig: go.Figure, rmax: float, height: int = 420) -> go.Figure:
+def radar_axes(fig: go.Figure, rmax: float, height: int = 420, view: int = 180) -> go.Figure:
+    """view = 180 (half screen, the servo's sweep) or 360 (full circle). Labels show the scan angle."""
+    full = view == 360
+    ticks = list(range(0, 360, 30)) if full else list(range(0, 181, 30))
     fig.update_layout(
         height=height, showlegend=True,
         polar=dict(
-            sector=[0, 180], hole=0.0, bgcolor=PANEL,
+            sector=[0, 360] if full else [0, 180], hole=0.0, bgcolor=PANEL,
             angularaxis=dict(rotation=0, direction="counterclockwise", tickmode="array",
-                             tickvals=list(range(0, 181, 30)), ticktext=[f"{180 - v}°" for v in range(0, 181, 30)],
+                             tickvals=ticks, ticktext=[f"{(180 - v) % 360}°" for v in ticks],
                              gridcolor=GRID, linecolor=BORDER, tickfont=dict(color=MUTED, size=10)),
             radialaxis=dict(range=[0, rmax], gridcolor=GRID, linecolor=BORDER, angle=0, tickangle=0,
                             tickfont=dict(color=MUTED, size=10), ticksuffix=" cm"),
@@ -38,7 +41,7 @@ def radar_axes(fig: go.Figure, rmax: float, height: int = 420) -> go.Figure:
 
 def radar(points: pd.DataFrame | None, src: str, rmax: float = 200.0, beam_angle=None,
           threshold: float | None = None, events: pd.DataFrame | None = None,
-          title: str = "", height: int = 420) -> go.Figure:
+          title: str = "", height: int = 420, view: int = 180) -> go.Figure:
     fig = go.Figure()
     # Anchor trace so an empty radar still renders as a polar sweep field.
     fig.add_trace(go.Scatterpolar(r=[None], theta=[None], mode="markers", showlegend=False, hoverinfo="skip"))
@@ -67,7 +70,7 @@ def radar(points: pd.DataFrame | None, src: str, rmax: float = 200.0, beam_angle
             name=tr("Target event (firmware)", "حدث هدف (البرنامج الثابت)"),
             hovertemplate=tr("Target at %{customdata:.0f}° · %{r:.2f} cm", "هدف عند %{customdata:.0f}° · %{r:.2f} سم")
                           + "<extra></extra>"))
-    radar_axes(fig, rmax, height)
+    radar_axes(fig, rmax, height, view)
     if title:
         fig.update_layout(title=title)
     return fig
